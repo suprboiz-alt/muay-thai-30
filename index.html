@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090d12"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
+<title>Muay Thai 30 — Pro Coach</title>
+<style>
+:root{--bg:#080b10;--card:#111720;--card2:#171f29;--line:#26313e;--txt:#f7f8fa;--muted:#96a0ae;--hot:#ff5b35;--hot2:#ff9a52;--ok:#36d483}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 90% 0,#ff60351a,transparent 28%),var(--bg);color:var(--txt);font:15px/1.5 Inter,system-ui,-apple-system,Segoe UI,sans-serif}.wrap{max-width:1080px;margin:auto;padding:18px}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}.logo{font-weight:950;letter-spacing:.7px;font-size:21px}.logo i{color:var(--hot);font-style:normal}.pill{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:9px 13px;color:var(--muted);font-weight:800}
+.hero{border:1px solid var(--line);border-radius:28px;padding:24px;background:linear-gradient(135deg,#141c26,#0e141c);display:grid;grid-template-columns:1.4fr .6fr;gap:18px}.eyebrow{font-size:11px;color:var(--hot2);font-weight:950;letter-spacing:1.5px;text-transform:uppercase}.hero h1{font-size:clamp(38px,7vw,68px);line-height:.92;margin:9px 0 12px}.hero p{color:var(--muted);max-width:620px}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}button{font:inherit;border:0;color:var(--txt);font-weight:900;cursor:pointer;border-radius:14px;padding:12px 15px;background:var(--card2)}button.primary{background:linear-gradient(135deg,var(--hot),var(--hot2));box-shadow:0 10px 30px #ff5b3530}.coachBox{min-height:245px;border-radius:22px;background:#080d13;display:grid;place-items:center;overflow:hidden;border:1px solid var(--line)}
+.bot{width:125px;height:180px;position:relative;animation:bob 1.5s ease-in-out infinite}.head{width:56px;height:56px;border:5px solid #34404d;background:#e7edf2;border-radius:50%;margin:auto}.visor{position:absolute;top:25px;left:calc(50% - 18px);width:36px;height:8px;border-bottom:3px solid #34404d;border-radius:50%}.torso{width:66px;height:78px;background:linear-gradient(160deg,var(--hot),#c93d24);border-radius:20px 20px 13px 13px;margin:7px auto}.limb{position:absolute;background:#e1e7ec;border:5px solid #34404d;border-radius:20px;transform-origin:top center}.arm{width:18px;height:70px;top:65px}.left{left:8px;animation:jabL .8s ease-in-out infinite alternate}.right{right:8px;animation:jabR .8s .12s ease-in-out infinite alternate}.leg{width:20px;height:74px;top:132px}.leg.left{left:35px;transform:rotate(9deg)}.leg.right{right:35px;transform:rotate(-9deg)}@keyframes jabL{to{transform:rotate(72deg)}}@keyframes jabR{to{transform:rotate(-72deg)}}@keyframes bob{50%{transform:translateY(-5px)}}
+.stats{display:flex;gap:9px;margin-top:19px;flex-wrap:wrap}.stat{background:#0b1118;border:1px solid var(--line);padding:11px 14px;border-radius:15px}.stat b{font-size:21px;display:block}.stat span{color:var(--muted);font-size:12px}
+.section{margin-top:25px}.sectionTop{display:flex;justify-content:space-between;align-items:end;margin-bottom:12px}.sectionTop h2{margin:0}.sectionTop p{margin:0;color:var(--muted)}.days{display:grid;grid-template-columns:repeat(5,1fr);gap:11px}.day{min-height:118px;text-align:left;position:relative;border:1px solid var(--line);transition:.18s}.day:hover{transform:translateY(-3px);border-color:#ff5b3566}.day .num{font-size:12px;color:var(--hot2);font-weight:950}.day h3{margin:4px 0;font-size:16px}.day small{color:var(--muted)}.mark{position:absolute;right:10px;top:10px;border:1px solid #43505e;width:25px;height:25px;border-radius:50%;display:grid;place-items:center;color:transparent}.day.done .mark{background:var(--ok);border-color:var(--ok);color:#07150e}.day.locked{opacity:.42}.day.locked .mark{color:#68727e}.bar{height:9px;background:#202934;border-radius:99px;overflow:hidden;margin-top:9px}.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--hot),var(--hot2))}
+.modal{position:fixed;inset:0;background:#000b;display:none;align-items:end;justify-content:center;z-index:5;padding:12px}.modal.open{display:flex}.sheet{width:min(900px,100%);max-height:94vh;overflow:auto;background:#0f151d;border:1px solid var(--line);border-radius:26px 26px 18px 18px;padding:20px}.sheetTop{display:flex;justify-content:space-between;gap:12px}.sheet h2{font-size:30px;margin:5px 0}.close{padding:9px 12px}.session{display:flex;justify-content:space-between;align-items:center;background:#0a1017;border:1px solid var(--line);border-radius:18px;padding:14px;margin:15px 0}.timer{font-size:30px;font-weight:950}.exercise{display:grid;grid-template-columns:52px 1fr auto;gap:13px;align-items:center;padding:13px;background:var(--card);border:1px solid var(--line);border-radius:16px;margin:9px 0}.exNo{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:#1c2631;color:var(--hot2);font-weight:950}.exercise h3{margin:0 0 3px}.exercise p{margin:0;color:var(--muted);font-size:13px}.badge{font-size:11px;font-weight:950;color:var(--hot2);white-space:nowrap}.controls{display:flex;gap:9px;margin-top:14px}.controls button{flex:1}.tip{margin-top:13px;padding:12px;border-left:3px solid var(--hot);background:#17120f;color:#cbd0d7;border-radius:8px}.doneBanner{display:none;text-align:center;padding:12px;border-radius:13px;background:#0d2117;color:#65e59e;font-weight:900;margin-top:12px}
+@media(max-width:760px){.hero{grid-template-columns:1fr}.coachBox{min-height:185px}.days{grid-template-columns:repeat(2,1fr)}}@media(max-width:430px){.wrap{padding:12px}.days{gap:8px}.day{padding:12px;min-height:108px}.exercise{grid-template-columns:42px 1fr}.badge{grid-column:2}.hero{padding:19px}}
+</style></head>
+<body><div class="wrap">
+<header><div class="logo">MUAY <i>THAI</i> 30</div><div style="display:flex;gap:8px;align-items:center"><button id="installBtn" style="display:none">📲 Install App</button><div class="pill" id="streak">🔥 0 day streak</div></div></header>
+<section class="hero"><div><div class="eyebrow">PRO COACH · 30 DAY JOURNEY</div><h1>Train with<br>purpose.</h1><p>Build your fundamentals one day at a time. Every session has five focused exercises with an animated coach, clear technique cues and guided timing.</p>
+<div class="actions"><button class="primary" onclick="startNext()">▶ Start Next Day</button><button onclick="openDay(1)">Open Day 1</button></div>
+<div class="stats"><div class="stat"><b id="doneCount">0</b><span>days complete</span></div><div class="stat"><b id="percent">0%</b><span>program progress</span></div><div class="stat"><b>150</b><span>exercises</span></div></div></div>
+<div class="coachBox"><div class="bot"><div class="head"><div class="visor"></div></div><div class="torso"></div><div class="limb arm left"></div><div class="limb arm right"></div><div class="limb leg left"></div><div class="limb leg right"></div></div></div></section>
+<section class="section"><div class="sectionTop"><div><h2>30-day roadmap</h2><p>Complete each day to unlock the next.</p></div></div><div class="days" id="days"></div></section>
+</div>
+<div class="modal" id="modal"><div class="sheet">
+<div class="sheetTop"><div><div class="eyebrow" id="label"></div><h2 id="title"></h2><div style="color:var(--muted)" id="desc"></div></div><button class="close" onclick="closeModal()">✕</button></div>
+<div class="session"><div><b id="sessionName">Exercise 1 of 5</b><div style="color:var(--muted);font-size:12px">Move with control • breathe normally</div></div><div class="timer" id="timer">60</div></div>
+<div class="bar"><i id="sessionBar"></i></div><div id="exerciseList"></div>
+<div class="controls"><button onclick="previousEx()">← Previous</button><button class="primary" onclick="nextEx()" id="nextBtn">Next Exercise →</button></div>
+<div class="tip">🥊 <b>Coach tip:</b> Keep the movement controlled. Technique and balance come before speed. Stop if something hurts.</div>
+<div class="doneBanner" id="doneBanner">✓ Session complete — great work!</div>
+<button class="primary" style="width:100%;margin-top:12px" onclick="completeDay()">✓ Mark This Day Complete</button>
+</div></div>
+<script>
+const themes=["Foundation","Hands","Legs","Defense","Clinch","Combos","Conditioning","Review"];
+const sets=[
+[["Fighting stance","Stand balanced with a comfortable lead foot forward; keep your hands up and shoulders relaxed.","60 sec"],["Step & slide","Step forward and back without crossing your feet. Return to your base each time.","2 min"],["Jab","Extend the lead hand straight, then return it to guard with control.","10 reps"],["Knee chamber","Lift one knee while staying tall and balanced. Lower it smoothly.","10 each"],["Easy shadow round","Combine stance, movement, jab and knee chambers at an easy pace.","2 min"]],
+[["Jab–cross","Connect a straight lead punch and rear punch while staying balanced.","5 rounds"],["Lead hook","Rotate your body together with a compact lead hook motion.","10 reps"],["Rear hook","Practice the rear-side hook slowly and return to guard.","10 reps"],["Guard reset","After every punch, bring both hands back to a comfortable guard.","60 sec"],["Punch shadow round","Move lightly and combine the punches you learned.","2 min"]],
+[["Front-kick chamber","Lift the knee first, extend under control, then return the leg.","10 each"],["Front kick","Practice a controlled front kick to an imaginary target.","10 each"],["Round-kick chamber","Turn the supporting foot and rehearse the chamber slowly.","8 each"],["Balance hold","Hold a comfortable single-leg stance; use support if needed.","20 sec each"],["Kick shadow round","Alternate controlled kicks with simple footwork.","2 min"]],
+[["High guard","Keep hands near your face and elbows comfortably tucked.","60 sec"],["Step back","Create space while keeping your stance and guard organized.","10 reps"],["Parry motion","Use a small open-hand motion to redirect an imaginary straight punch.","10 each"],["Check position","Lift the shin carefully into a balanced defensive position.","8 each"],["Defense shadow","Move, guard and defend at an easy pace.","2 min"]],
+[["Knee lift","Raise the knee straight up while keeping your posture controlled.","10 each"],["Alternating knees","Switch knees smoothly while maintaining balance.","20 total"],["Clinch posture","Practice tall posture, stable base and relaxed shoulders.","60 sec"],["Knee rhythm","Alternate controlled knees with steady breathing.","2 min"],["Clinch shadow","Rehearse posture, knee motion and footwork without contact.","2 min"]]
+];
+let current=1,ex=0,timer=null,seconds=60;
+function data(d){let base=sets[(d-1)%sets.length];return base}
+function isDone(d){return localStorage.getItem("mt30-"+d)==="1"}
+function unlocked(d){return d===1||isDone(d-1)}
+function render(){
+ let n=0;for(let d=1;d<=30;d++)if(isDone(d))n++;
+ document.getElementById("doneCount").textContent=n;document.getElementById("percent").textContent=Math.round(n/30*100)+"%";
+ let streak=0;for(let d=1;d<=30;d++){if(isDone(d))streak++;else break}document.getElementById("streak").textContent="🔥 "+streak+" day streak";
+ const box=document.getElementById("days");box.innerHTML="";
+ for(let d=1;d<=30;d++){let done=isDone(d),lock=!unlocked(d),phase=themes[Math.floor((d-1)/4)%themes.length];
+  let b=document.createElement("button");b.className="day "+(done?"done ":"")+(lock?"locked":"");b.innerHTML=`<span class="num">DAY ${d}</span><span class="mark">${lock?"🔒":"✓"}</span><h3>${phase}</h3><small>5 exercises · guided</small>`;b.onclick=()=>{if(!lock)openDay(d)};box.appendChild(b)}
+}
+function openDay(d){current=d;ex=0;document.getElementById("modal").classList.add("open");document.getElementById("label").textContent="DAY "+d+" · "+themes[Math.floor((d-1)/4)%themes.length];document.getElementById("title").textContent="Guided training session";document.getElementById("desc").textContent="Five exercises • focus on clean technique and steady breathing.";renderSession()}
+function renderSession(){let arr=data(current);document.getElementById("sessionName").textContent=`Exercise ${ex+1} of 5`;document.getElementById("sessionBar").style.width=((ex+1)/5*100)+"%";let list=document.getElementById("exerciseList");list.innerHTML="";
+ arr.forEach((x,i)=>{let r=document.createElement("div");r.className="exercise";r.style.opacity=i===ex?"1":".52";r.innerHTML=`<div class="exNo">${i+1}</div><div><h3>${x[0]}</h3><p>${x[1]}</p></div><span class="badge">${x[2]}</span>`;list.appendChild(r)});
+ document.getElementById("nextBtn").textContent=ex===4?"Finish Exercise Set →":"Next Exercise →";document.getElementById("doneBanner").style.display="none";startTimer(arr[ex][2])
+}
+function startTimer(label){clearInterval(timer);let m=label.match(/(\d+)\s*min/);seconds=m?parseInt(m[1])*60:60;document.getElementById("timer").textContent=seconds;timer=setInterval(()=>{seconds--;document.getElementById("timer").textContent=Math.max(0,seconds);if(seconds<=0)clearInterval(timer)},1000)}
+function nextEx(){if(ex<4){ex++;renderSession()}else{document.getElementById("doneBanner").style.display="block";document.getElementById("nextBtn").textContent="✓ Set Finished"}}
+function previousEx(){if(ex>0){ex--;renderSession()}}
+function completeDay(){localStorage.setItem("mt30-"+current,"1");clearInterval(timer);render();document.getElementById("doneBanner").style.display="block";document.getElementById("doneBanner").textContent="✓ Day "+current+" complete! Next day unlocked.";document.getElementById("sessionBar").style.width="100%"}
+function startNext(){let n=1;while(n<=30&&isDone(n))n++;if(n<=30)openDay(n)}
+function closeModal(){clearInterval(timer);document.getElementById("modal").classList.remove("open")}
+render();
+</script>
+<script>
+let deferredInstallPrompt = null;
+const installBtn = document.getElementById("installBtn");
+
+window.addEventListener("beforeinstallprompt", (event) => {
+  event.preventDefault();
+  deferredInstallPrompt = event;
+  installBtn.style.display = "block";
+});
+
+installBtn?.addEventListener("click", async () => {
+  if (!deferredInstallPrompt) return;
+  deferredInstallPrompt.prompt();
+  await deferredInstallPrompt.userChoice;
+  deferredInstallPrompt = null;
+  installBtn.style.display = "none";
+});
+
+window.addEventListener("appinstalled", () => {
+  installBtn.style.display = "none";
+});
+
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+}
+</script>
+</body></html>
